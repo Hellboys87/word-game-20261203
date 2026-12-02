@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loomwords — Chain-Link Word Game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- HOW TO PLAY -->
+  <section id="screen-howto" class="screen active">
+    <div class="panel howto-panel">
+      <p class="eyebrow">A WORD GAME WITH A TWIST</p>
+      <h1>LOOM<span>WORDS</span></h1>
+      <p class="tagline">Weave words into a chain — every word must start with the last letter of the one before it.</p>
+
+      <div class="howto-grid">
+        <div class="howto-box">
+          <h2>🧵 The twist: the loom thread</h2>
+          <p>Your first word can start with any letter. After that, the <strong>thread letter</strong> is the last letter of your last word — the next word <strong>must</strong> start with it. Finish a word on a rare letter and the next one gets hard. Finish on <strong>E</strong> and the board opens up.</p>
+          <p class="chain-demo"><span class="demo-word">THREAD</span> → <span class="demo-word">DREAM</span> → <span class="demo-word">MAGIC</span> → <span class="demo-word">CLOUD</span></p>
+        </div>
+        <div class="howto-box">
+          <h2>🎮 How to play</h2>
+          <ul>
+            <li><strong>Click tiles</strong> (or type letters) to spell a word of 3+ letters. Tiles must touch — sides or corners.</li>
+            <li><strong>Enter</strong> submits · <strong>Backspace</strong> takes a letter back · <strong>Esc</strong> clears.</li>
+            <li><strong>90 seconds</strong> per round, <strong>3 rounds</strong>, fresh board each round.</li>
+            <li>Only words in the built-in word list count — no repeats in a round.</li>
+          </ul>
+        </div>
+        <div class="howto-box">
+          <h2>⭐ Scoring</h2>
+          <ul>
+            <li>Points = word length² + rare-letter bonuses (Q, Z, J, X pay most).</li>
+            <li><strong>Combo:</strong> every unbroken chain word multiplies your points — up to ×2.</li>
+            <li>Long words on awkward letters are the big plays.</li>
+          </ul>
+        </div>
+      </div>
+
+      <button id="btn-start" class="big-btn" type="button">▶ Start weaving — Round 1</button>
+      <button id="btn-resume" class="big-btn secondary" type="button" hidden>↩ Resume round</button>
+      <p class="fineprint">No install, no network, no account. Keyboard + mouse. 3 rounds, 90 seconds each.</p>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen">
+    <header class="topbar">
+      <div class="brand">LOOM<span>WORDS</span></div>
+      <div class="hud">
+        <div class="hud-item"><span class="hud-label">Round</span><span id="round-label" class="hud-value">Round 1 / 3</span></div>
+        <div class="hud-item"><span class="hud-label">Score</span><span id="score" class="hud-value">0</span></div>
+        <div class="hud-item"><span class="hud-label">Time</span><span id="timer" class="hud-value">1:30</span></div>
+        <div class="hud-item"><span class="hud-label">Chain</span><span id="chain-count" class="hud-value">Chain ×0</span></div>
+        <div class="hud-item thread-box"><span id="thread-hint" class="hud-label">First word: any letter</span><span id="thread-letter" class="thread-letter">—</span></div>
+      </div>
+      <button id="btn-howto" class="small-btn" type="button">? How to play</button>
+    </header>
+
+    <main class="play-area">
+      <div class="board-col">
+        <div id="grid" class="grid" aria-label="Letter board"></div>
+        <div id="current-word" class="current-word empty">Tap tiles or type letters…</div>
+        <div class="word-actions">
+          <button id="btn-submit" class="action-btn submit" type="button">✓ Submit word (Enter)</button>
+          <button id="btn-clear" class="action-btn" type="button">✕ Clear (Esc)</button>
+        </div>
+        <p id="feedback" class="feedback info">First word: any 3+ letter word.</p>
+      </div>
+
+      <aside class="side-col">
+        <h2>🧵 Woven words</h2>
+        <ul id="history" class="history"></ul>
+        <div class="tips">
+          <h3>Weaver's tips</h3>
+          <p>End words on <strong>E, S, R, T</strong> to keep the chain easy. End on <strong>Q, Z, X</strong> for big points — if you dare.</p>
+          <p>Click the last picked tile to take it back. Tiles must touch, corners count.</p>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- END OF ROUND -->
+  <section id="screen-end" class="screen">
+    <div class="panel end-panel">
+      <p class="eyebrow">ROUND COMPLETE</p>
+      <h1 id="end-title">Round 1 done!</h1>
+      <div class="end-score" id="end-score">0 pts</div>
+      <p class="end-stats"><span id="end-words">0 words woven</span> · <span id="end-best">Best word: —</span></p>
+      <p class="end-stats"><span id="end-chain">Longest chain this round: 0</span> · <span id="end-total">Total score: 0 pts</span></p>
+      <h2>Round breakdown</h2>
+      <ul id="end-breakdown" class="breakdown"></ul>
+      <button id="btn-next-round" class="big-btn" type="button">Next round →</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
