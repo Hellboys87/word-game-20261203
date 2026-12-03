@@ -84,6 +84,19 @@ function stopTimer() {
   }
 }
 
+/**
+ * Extra praise for long words, so players get richer feedback the
+ * further they stretch: length pays quadratically in scoring.js, and
+ * the feedback line should celebrate that instead of treating a
+ * 7-letter find the same as a 3-letter one. Returns "" for short words.
+ */
+function longWordPraise(word) {
+  if (word.length >= 7) return ` Brilliant — a ${word.length}-letter word!`;
+  if (word.length === 6) return ` Great — a ${word.length}-letter word!`;
+  if (word.length === 5) return ` Nice long word — ${word.length} letters!`;
+  return "";
+}
+
 /** Submit the current selection as a word. */
 function submitWord() {
   const word = currentWord();
@@ -110,7 +123,7 @@ function submitWord() {
   state.bestStreak = Math.max(state.bestStreak, state.chain.streak);
   const mult = comboMultiplier(streak);
   renderFeedback(
-    `+${points} — "${word.toUpperCase()}"! Chain ×${streak}${mult > 1 ? ` (combo ×${mult})` : ""}. Next word starts with ${state.chain.requiredLetter.toUpperCase()}.`,
+    `+${points} — "${word.toUpperCase()}"!${longWordPraise(word)} Chain ×${streak}${mult > 1 ? ` (combo ×${mult})` : ""}. Next word starts with ${state.chain.requiredLetter.toUpperCase()}.`,
     "good",
   );
   state.selection = [];
